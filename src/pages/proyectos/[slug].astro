@@ -1,0 +1,116 @@
+﻿---
+import type { CollectionEntry } from 'astro:content';
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import WhatsAppButton from '../../components/WhatsAppButton.astro';
+
+interface Props {
+  project: CollectionEntry<'proyectos'>;
+}
+
+export async function getStaticPaths() {
+  const projects = await getCollection('proyectos');
+
+  return projects.map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props as Props;
+const { Content } = await project.render();
+---
+
+<BaseLayout title={project.data.title} description={project.data.excerpt}>
+  <Header />
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="technical-data" style="color: #9ad9db;">Caso de proyecto</span>
+        <h1>{project.data.title}</h1>
+        <p>{project.data.excerpt}</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container grid gap-8 lg:grid-cols-[1.4fr,1fr]">
+        <article class="space-y-6">
+          <img
+            src={project.data.thumbnail}
+            alt={project.data.title}
+            class="w-full rounded-lg border border-border object-cover"
+            loading="lazy"
+          />
+
+          <div class="grid gap-4 sm:grid-cols-2">
+            <article class="reason-card">
+              <h3>Problema</h3>
+              <p>{project.data.problem}</p>
+            </article>
+            <article class="reason-card">
+              <h3>Solucion</h3>
+              <p>{project.data.solution}</p>
+            </article>
+          </div>
+
+          <div class="prose max-w-none prose-headings:font-display prose-headings:uppercase prose-p:text-textLight">
+            <Content />
+          </div>
+        </article>
+
+        <aside class="space-y-5">
+          <article class="service-card">
+            <h2 class="mb-3 text-xl font-display uppercase">Ficha tecnica</h2>
+            <ul class="space-y-2 text-sm text-textLight">
+              <li><strong>Ano:</strong> {project.data.year}</li>
+              <li><strong>Sector:</strong> {project.data.sector}</li>
+              {project.data.client && <li><strong>Cliente:</strong> {project.data.client}</li>}
+              {project.data.location && <li><strong>Ubicacion:</strong> {project.data.location}</li>}
+            </ul>
+          </article>
+
+          <article class="service-card">
+            <h2 class="mb-3 text-xl font-display uppercase">Lineas de servicio</h2>
+            <ul class="space-y-2 text-sm text-textLight">
+              {project.data.serviceLines.map((line) => <li>- {line}</li>)}
+            </ul>
+          </article>
+
+          <article class="service-card">
+            <h2 class="mb-3 text-xl font-display uppercase">Stack utilizado</h2>
+            <div class="project-specs">
+              {project.data.stack.map((item) => <span class="project-spec">{item}</span>)}
+            </div>
+          </article>
+
+          <article class="service-card">
+            <h2 class="mb-3 text-xl font-display uppercase">Impacto</h2>
+            <ul class="space-y-2 text-sm text-textLight">
+              {project.data.impact.map((impact) => <li>- {impact}</li>)}
+            </ul>
+          </article>
+
+          {
+            project.data.externalUrl && (
+              <a
+                class="btn-primary w-full text-center"
+                href={project.data.externalUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Ver enlace externo
+              </a>
+            )
+          }
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+  <WhatsAppButton />
+</BaseLayout>
+

@@ -1,0 +1,69 @@
+﻿---
+interface Props {
+  variant?: 'full' | 'legal';
+  copy?: string;
+}
+
+const {
+  variant = 'full',
+  copy =
+    'Consultoria profesional en innovacion y transformacion digital para organizaciones que necesitan integrar datos, sistemas y analitica para decidir mejor.',
+} = Astro.props as Props;
+---
+
+{
+  variant === 'legal' ? (
+    <footer class="site-footer" style="margin-top: 0;">
+      <div class="footer-bottom">
+        <div class="container">© <span data-year></span> MARV</div>
+      </div>
+    </footer>
+  ) : (
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <section>
+          <h2 class="footer-title">MARV</h2>
+          <p class="footer-copy">{copy}</p>
+        </section>
+
+        <section>
+          <h3>Servicios</h3>
+          <ul class="footer-list">
+            <li><a href="/servicios#transformacion-digital">Transformacion Digital</a></li>
+            <li><a href="/servicios#plataforma-datos">Plataforma de Datos</a></li>
+            <li><a href="/servicios#analitica-bi">Analitica y BI</a></li>
+            <li><a href="/servicios#m365-power-platform">M365 y Power Platform</a></li>
+          </ul>
+        </section>
+
+        <section>
+          <h3>Contacto</h3>
+          <ul class="footer-list">
+            <li><a href="https://wa.me/56993510736" target="_blank" rel="noopener noreferrer">+56 9 9351 0736</a></li>
+            <li><a href="mailto:miguel.rodriguez.vivanco@gmail.com">miguel.rodriguez.vivanco@gmail.com</a></li>
+            <li>Temuco, Chile</li>
+          </ul>
+        </section>
+
+        <section>
+          <h3>Enlaces</h3>
+          <ul class="footer-list">
+            <li><a href="/privacidad">Privacidad</a></li>
+            <li><a href="/terminos">Terminos</a></li>
+            <li><a href="https://www.linkedin.com/in/mrodriguezvivanco/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            <li><a href="https://github.com/Mickysky7" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          </ul>
+        </section>
+      </div>
+      <div class="footer-bottom">
+        <div class="container">© <span data-year></span> MARV - Miguel Angel Rodriguez Vivanco</div>
+      </div>
+    </footer>
+  )
+}
+
+<script is:inline>
+  document.querySelectorAll('[data-year]').forEach((el) => {
+    el.textContent = new Date().getFullYear();
+  });
+</script>

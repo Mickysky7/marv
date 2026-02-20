@@ -1,0 +1,13 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-labelledby="ph2 ph2d">
+  <title id="ph2">Caso BI y KPIs</title>
+  <desc id="ph2d">Placeholder para dashboard de analitica</desc>
+  <rect width="800" height="500" fill="#0d1f32" />
+  <rect x="70" y="70" width="660" height="360" rx="16" fill="#12263f" stroke="#2a4a67" />
+  <circle cx="200" cy="190" r="74" fill="#0E8C8F" />
+  <circle cx="200" cy="190" r="42" fill="#0d1f32" />
+  <rect x="320" y="130" width="330" height="30" rx="8" fill="#f59e0b" />
+  <rect x="320" y="190" width="280" height="24" rx="8" fill="#d9e3ee" />
+  <rect x="320" y="240" width="250" height="24" rx="8" fill="#d9e3ee" />
+  <rect x="320" y="290" width="305" height="24" rx="8" fill="#d9e3ee" />
+  <text x="70" y="44" fill="#ffffff" font-family="Inter" font-size="34" font-weight="700">Executive BI Dashboards</text>
+</svg>

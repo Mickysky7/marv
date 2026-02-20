@@ -1,0 +1,68 @@
+﻿---
+const navItems = [
+  { href: '/', text: 'Inicio' },
+  { href: '/sobre-mi', text: 'Sobre mi' },
+  { href: '/servicios', text: 'Servicios' },
+  { href: '/proyectos', text: 'Proyectos' },
+  { href: '/blog', text: 'Blog' },
+  { href: '/contacto', text: 'Contacto' },
+  { href: '/cv', text: 'CV' },
+];
+
+const normalizePath = (path: string) => {
+  if (!path || path === '/') return '/';
+  return path.endsWith('/') ? path.slice(0, -1) : path;
+};
+
+const currentPath = normalizePath(Astro.url.pathname);
+const isActivePath = (href: string) =>
+  href === '/' ? currentPath === '/' : currentPath === href || currentPath.startsWith(`${href}/`);
+---
+
+<header class="site-header">
+  <div class="container header-wrap">
+    <a class="brand" href="/" aria-label="MARV inicio">
+      <img class="brand-mark" src="/assets/images/brand/logo-marv.svg" alt="Logo MARV" />
+      <span>
+        <span class="brand-title">MARV</span>
+        <span class="brand-subtitle">Data and Digital Transformation</span>
+      </span>
+    </a>
+
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-label="Abrir menu" data-nav-toggle>
+      <span></span>
+    </button>
+
+    <nav class="main-nav" aria-label="Navegacion principal" data-nav>
+      {
+        navItems.map((item) => (
+          <a class={isActivePath(item.href) ? 'active' : ''} href={item.href}>
+            {item.text}
+          </a>
+        ))
+      }
+    </nav>
+
+    <a class="header-cta" href="/contacto">Agendar diagnostico</a>
+  </div>
+</header>
+
+<script is:inline>
+  const nav = document.querySelector('[data-nav]');
+  const button = document.querySelector('[data-nav-toggle]');
+
+  if (nav && button) {
+    button.addEventListener('click', () => {
+      const nextExpanded = button.getAttribute('aria-expanded') !== 'true';
+      button.setAttribute('aria-expanded', String(nextExpanded));
+      nav.classList.toggle('is-open', nextExpanded);
+    });
+
+    nav.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        button.setAttribute('aria-expanded', 'false');
+        nav.classList.remove('is-open');
+      });
+    });
+  }
+</script>

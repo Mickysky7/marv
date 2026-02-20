@@ -1,0 +1,10 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-labelledby="ph1 ph1d">
+  <title id="ph1">Caso Plataforma de Datos</title>
+  <desc id="ph1d">Placeholder grafico para proyecto de datos</desc>
+  <rect width="800" height="500" fill="#0B2A4A" />
+  <rect x="60" y="90" width="680" height="320" rx="20" fill="#102f4f" stroke="#2e587f" />
+  <rect x="110" y="145" width="160" height="210" rx="10" fill="#0E8C8F" opacity="0.6" />
+  <rect x="300" y="115" width="160" height="240" rx="10" fill="#0E8C8F" opacity="0.8" />
+  <rect x="490" y="175" width="160" height="180" rx="10" fill="#0E8C8F" opacity="0.5" />
+  <text x="60" y="55" fill="#ffffff" font-family="Inter" font-size="36" font-weight="700">Data Platform Modernization</text>
+</svg>

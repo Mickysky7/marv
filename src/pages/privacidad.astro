@@ -1,0 +1,46 @@
+﻿---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<BaseLayout title="Politica de Privacidad" description="Politica de privacidad del sitio MARV.">
+  <Header />
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="technical-data" style="color: #9ad9db;">Legal</span>
+        <h1>Politica de Privacidad</h1>
+        <p>Ultima actualizacion: 20 de febrero de 2026.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container prose max-w-3xl prose-headings:font-display prose-headings:uppercase prose-p:text-textLight prose-li:text-textLight">
+        <h2>1. Responsable</h2>
+        <p>MARV, representado por Miguel Angel Rodriguez Vivanco, es responsable del tratamiento de datos enviados mediante este sitio.</p>
+
+        <h2>2. Datos recopilados</h2>
+        <p>Se recopilan datos que el visitante entrega de forma voluntaria en el formulario de contacto: nombre, email, telefono, empresa, tipo de proyecto y mensaje.</p>
+
+        <h2>3. Finalidad</h2>
+        <p>Los datos se usan solo para responder consultas, evaluar oportunidades de colaboracion y coordinar reuniones profesionales.</p>
+
+        <h2>4. Base legal</h2>
+        <p>El tratamiento se fundamenta en el consentimiento del titular al enviar el formulario.</p>
+
+        <h2>5. Conservacion</h2>
+        <p>La informacion se conserva por el tiempo necesario para gestionar la comunicacion y seguimiento comercial razonable.</p>
+
+        <h2>6. Comparticion</h2>
+        <p>No se venden datos personales. Se usan servicios tecnicos de terceros para hosting, correo y proteccion anti-spam bajo medidas de seguridad razonables.</p>
+
+        <h2>7. Derechos del titular</h2>
+        <p>Puedes solicitar acceso, rectificacion o eliminacion escribiendo a miguel.rodriguez.vivanco@gmail.com.</p>
+      </div>
+    </section>
+  </main>
+
+  <Footer variant="legal" />
+</BaseLayout>

@@ -1,0 +1,52 @@
+﻿backend:
+  name: github
+  repo: Mickysky7/marv
+  branch: main
+  base_url: https://marv-decap-auth.YOUR_ACCOUNT.workers.dev
+  auth_endpoint: /auth
+
+media_folder: src/content/proyectos/public/assets/images/projects
+public_folder: /assets/images/projects
+
+publish_mode: simple
+site_url: https://marv.lat
+logo_url: /assets/images/brand/logo-marv.svg
+
+collections:
+  - name: proyectos
+    label: Proyectos
+    folder: src/content/proyectos
+    create: true
+    slug: '{{slug}}'
+    format: frontmatter
+    extension: md
+    preview_path: proyectos/{{slug}}
+    fields:
+      - { label: Titulo, name: title, widget: string }
+      - { label: Extracto, name: excerpt, widget: text }
+      - { label: Ano, name: year, widget: number, value_type: int, min: 2000, max: 2100 }
+      - { label: Sector, name: sector, widget: string }
+      - label: Lineas de servicio
+        name: serviceLines
+        widget: list
+        field: { label: Item, name: item, widget: string }
+      - label: Stack tecnico
+        name: stack
+        widget: list
+        field: { label: Tecnologia, name: item, widget: string }
+      - { label: Problema, name: problem, widget: text }
+      - { label: Solucion, name: solution, widget: text }
+      - label: Impacto
+        name: impact
+        widget: list
+        field: { label: Resultado, name: item, widget: string }
+      - { label: Thumbnail, name: thumbnail, widget: image }
+      - label: Galeria
+        name: images
+        widget: list
+        field: { label: Imagen, name: item, widget: image }
+      - { label: Destacado, name: featured, widget: boolean, default: false }
+      - { label: Cliente (opcional), name: client, widget: string, required: false }
+      - { label: Ubicacion (opcional), name: location, widget: string, required: false }
+      - { label: URL externa (opcional), name: externalUrl, widget: string, required: false }
+      - { label: Contenido, name: body, widget: markdown }

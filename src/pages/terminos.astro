@@ -1,0 +1,46 @@
+﻿---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<BaseLayout title="Terminos de Uso" description="Terminos de uso del sitio MARV.">
+  <Header />
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="technical-data" style="color: #9ad9db;">Legal</span>
+        <h1>Terminos de Uso</h1>
+        <p>Ultima actualizacion: 20 de febrero de 2026.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container prose max-w-3xl prose-headings:font-display prose-headings:uppercase prose-p:text-textLight prose-li:text-textLight">
+        <h2>1. Objeto</h2>
+        <p>Este sitio presenta informacion profesional y canales de contacto de MARV para fines informativos y comerciales legitimos.</p>
+
+        <h2>2. Uso permitido</h2>
+        <p>El usuario se compromete a utilizar el sitio de forma licita, sin afectar su seguridad, disponibilidad o reputacion.</p>
+
+        <h2>3. Propiedad intelectual</h2>
+        <p>Los contenidos del sitio, salvo indicacion distinta, pertenecen a MARV y no pueden reutilizarse comercialmente sin autorizacion.</p>
+
+        <h2>4. Exactitud de la informacion</h2>
+        <p>Se busca mantener informacion actualizada, pero puede haber cambios en servicios o disponibilidad sin aviso previo.</p>
+
+        <h2>5. Enlaces externos</h2>
+        <p>El sitio puede incluir enlaces a plataformas externas (LinkedIn, GitHub, WhatsApp). MARV no controla sus politicas ni contenidos.</p>
+
+        <h2>6. Limitacion de responsabilidad</h2>
+        <p>MARV no garantiza ausencia total de errores tecnicos y no responde por danos indirectos derivados del uso del sitio.</p>
+
+        <h2>7. Contacto</h2>
+        <p>Para consultas sobre estos terminos: miguel.rodriguez.vivanco@gmail.com.</p>
+      </div>
+    </section>
+  </main>
+
+  <Footer variant="legal" />
+</BaseLayout>

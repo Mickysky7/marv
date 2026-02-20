@@ -1,0 +1,11 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-labelledby="ph3 ph3d">
+  <title id="ph3">Caso GIS Territorial</title>
+  <desc id="ph3d">Placeholder para inteligencia territorial</desc>
+  <rect width="800" height="500" fill="#0a243f" />
+  <path d="M120 100h560v300H120z" fill="#12385e" stroke="#265f85" stroke-width="6" />
+  <path d="M120 180h560M120 260h560M120 340h560M220 100v300M320 100v300M420 100v300M520 100v300" stroke="#1f4a70" stroke-width="3" />
+  <circle cx="250" cy="220" r="20" fill="#f59e0b" />
+  <circle cx="470" cy="290" r="20" fill="#f59e0b" />
+  <circle cx="560" cy="180" r="20" fill="#f59e0b" />
+  <text x="120" y="68" fill="#ffffff" font-family="Inter" font-size="34" font-weight="700">Territorial Intelligence and GIS</text>
+</svg>

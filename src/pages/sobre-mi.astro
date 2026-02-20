@@ -1,0 +1,121 @@
+﻿---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Miguel Angel Rodriguez Vivanco',
+  alternateName: 'MARV',
+  jobTitle: 'Consultor en Innovacion y Transformacion Digital',
+  url: 'https://marv.lat/sobre-mi',
+  image: 'https://marv.lat/assets/images/brand/miguel-rodriguez.jpg',
+  homeLocation: {
+    '@type': 'Place',
+    name: 'Temuco, Chile',
+  },
+  sameAs: ['https://www.linkedin.com/in/mrodriguezvivanco/', 'https://github.com/Mickysky7'],
+};
+---
+
+<BaseLayout
+  title="Sobre mi"
+  description="Perfil profesional de Miguel Rodriguez, fundador de MARV. Experiencia en plataforma de datos, BI, integracion y transformacion digital."
+>
+  <Fragment slot="head">
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)}></script>
+  </Fragment>
+
+  <Header />
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="technical-data" style="color: #9ad9db;">Perfil profesional</span>
+        <h1>Miguel Rodriguez Vivanco</h1>
+        <p>
+          Consultor independiente especializado en arquitectura de datos, analitica e innovacion aplicada a procesos de negocio.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container grid gap-10 lg:grid-cols-[320px,1fr] lg:items-start">
+        <article class="service-card">
+          <img
+            src="/assets/images/brand/miguel-rodriguez.jpg"
+            alt="Miguel Rodriguez"
+            class="mb-4 aspect-[4/5] w-full rounded-lg object-cover object-top"
+          />
+          <h2 class="mb-2 text-2xl font-display uppercase">MARV</h2>
+          <p class="mb-4 text-textLight">
+            Base en Temuco, cobertura en La Araucania y proyectos remotos para Chile y LATAM.
+          </p>
+          <ul class="space-y-2 text-sm text-textLight">
+            <li><strong>Enfoque:</strong> Datos + Integracion + BI + Territorio</li>
+            <li><strong>Modalidad:</strong> Consultoria por proyecto</li>
+            <li><strong>Contacto:</strong> miguel.rodriguez.vivanco@gmail.com</li>
+          </ul>
+        </article>
+
+        <div class="space-y-10">
+          <section>
+            <h2 class="mb-3 text-3xl font-display uppercase text-primary">Propuesta profesional</h2>
+            <p class="text-lg text-textLight">
+              Ayudo a organizaciones a pasar de la intuicion a decisiones con evidencia, conectando datos, sistemas y procesos en una arquitectura que resiste el crecimiento.
+            </p>
+          </section>
+
+          <section class="process-grid">
+            <article class="process-card">
+              <h3>Diagnostico</h3>
+              <p>Mapeo del estado actual, brechas de informacion y riesgos de implementacion.</p>
+            </article>
+            <article class="process-card">
+              <h3>Diseno</h3>
+              <p>Arquitectura objetivo, backlog priorizado y modelo de gobernanza de datos.</p>
+            </article>
+            <article class="process-card">
+              <h3>Implementacion</h3>
+              <p>Integraciones, modelos de datos, tableros y automatizaciones con enfoque incremental.</p>
+            </article>
+            <article class="process-card">
+              <h3>Adopcion</h3>
+              <p>Transferencia de capacidades, documentacion y seguimiento de KPIs de impacto.</p>
+            </article>
+          </section>
+
+          <section class="grid gap-4 md:grid-cols-2">
+            <article class="reason-card">
+              <h3>Especialidad tecnica</h3>
+              <p>
+                Data Lake/Warehouse, ETL/ELT, APIs, Power BI, Power Platform, GIS, Docker y despliegues en Cloudflare.
+              </p>
+            </article>
+            <article class="reason-card">
+              <h3>Orientacion de negocio</h3>
+              <p>
+                Cada entregable debe resolver un problema concreto y mejorar velocidad, trazabilidad o calidad de decision.
+              </p>
+            </article>
+          </section>
+
+          <div class="rounded-lg border border-border bg-bgAlt p-6">
+            <p class="text-textLight">
+              Si necesitas un partner tecnico para ordenar tu ruta digital con un enfoque pragmatica, conversemos sobre tu contexto y objetivos.
+            </p>
+            <div class="mt-4 flex flex-wrap gap-3">
+              <a class="btn-primary" href="/contacto">Agendar reunion</a>
+              <a class="btn-secondary" href="/cv">Ver CV</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+  <WhatsAppButton />
+</BaseLayout>

@@ -1,0 +1,103 @@
+﻿---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  canonicalPath?: string;
+  ogImage?: string;
+  keywords?: string;
+}
+
+const {
+  title,
+  description =
+    'Consultoria en innovacion y transformacion digital, plataforma de datos, integracion, BI y desarrollo web para empresas en Chile y LATAM.',
+  canonicalPath,
+  ogImage = '/assets/images/brand/og-image.svg',
+  keywords =
+    'transformacion digital, consultoria de datos, data warehouse, power bi, power platform, cloudflare, temuco, chile',
+} = Astro.props as Props;
+
+const businessName = 'MARV';
+const fallbackSite = new URL('https://marv.lat');
+const site = Astro.site ?? fallbackSite;
+const resolvedPath = canonicalPath
+  ? canonicalPath.startsWith('/')
+    ? canonicalPath
+    : `/${canonicalPath}`
+  : Astro.url.pathname;
+const canonicalURL = new URL(resolvedPath, site);
+const ogImageURL = new URL(ogImage, site);
+const pageTitle = title.includes(businessName) ? title : `${title} | ${businessName}`;
+const plausibleDomain = import.meta.env.PUBLIC_PLAUSIBLE_DOMAIN;
+const plausibleSrc = import.meta.env.PUBLIC_PLAUSIBLE_SRC ?? 'https://plausible.io/js/script.js';
+const gaMeasurementId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID;
+const faviconVersion = '20260220';
+const faviconSvgHref = `/favicon.svg?v=${faviconVersion}`;
+---
+
+<!doctype html>
+<html lang="es-CL">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="keywords" content={keywords} />
+    <meta name="author" content="Miguel Angel Rodriguez Vivanco" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_CL" />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImageURL} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageURL} />
+
+    <meta name="geo.region" content="CL-AR" />
+    <meta name="geo.placename" content="Temuco" />
+    <meta name="geo.position" content="-38.7359;-72.5904" />
+
+    <link rel="canonical" href={canonicalURL} />
+    <link rel="icon" type="image/svg+xml" href={faviconSvgHref} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    {
+      plausibleDomain && (
+        <script is:inline defer data-domain={plausibleDomain} src={plausibleSrc}></script>
+      )
+    }
+
+    {
+      gaMeasurementId && (
+        <>
+          <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${gaMeasurementId}`}></script>
+          <script
+            is:inline
+            set:html={`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);} 
+gtag('js', new Date());
+gtag('config', '${gaMeasurementId}');`}
+          ></script>
+        </>
+      )
+    }
+
+    <slot name="head" />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

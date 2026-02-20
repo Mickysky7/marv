@@ -1,0 +1,95 @@
+﻿---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
+import { services } from '../data/services';
+---
+
+<BaseLayout
+  title="Servicios"
+  description="Servicios MARV: transformacion digital, plataforma de datos, integracion, BI, M365/Power Platform, GIS, infraestructura y desarrollo web."
+>
+  <Header />
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="technical-data" style="color: #9ad9db;">Oferta de valor</span>
+        <h1>Servicios profesionales MARV</h1>
+        <p>
+          Diseno soluciones de alto impacto para empresas y equipos que necesitan ordenar datos, integrar sistemas y mejorar su capacidad de decision.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="grid gap-5">
+          {
+            services.map((service, index) => (
+              <article id={service.id} class="service-card scroll-mt-28">
+                <div class="mb-3 flex items-center gap-4">
+                  <div class="service-icon">S{index + 1}</div>
+                  <h2 class="text-2xl font-display uppercase">{service.title}</h2>
+                </div>
+                <p class="mb-4 text-lg text-textLight">{service.summary}</p>
+                <p class="mb-4 text-textLight">{service.details}</p>
+                <ul class="grid gap-2 sm:grid-cols-3">
+                  {service.outcomes.map((outcome) => <li class="rounded-md bg-bgAlt px-3 py-2 text-sm">{outcome}</li>)}
+                </ul>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <header class="section-header">
+          <span class="technical-data">Modalidad de trabajo</span>
+          <h2>Como estructuramos un proyecto</h2>
+        </header>
+
+        <div class="process-grid">
+          <article class="process-card">
+            <h3>Sesion inicial</h3>
+            <p>Entendimiento del contexto, dolores y metas del negocio.</p>
+          </article>
+          <article class="process-card">
+            <h3>Plan tecnico</h3>
+            <p>Arquitectura, alcance, cronograma y riesgos controlados.</p>
+          </article>
+          <article class="process-card">
+            <h3>Entrega incremental</h3>
+            <p>Resultados por iteraciones cortas y validacion continua.</p>
+          </article>
+          <article class="process-card">
+            <h3>Transferencia</h3>
+            <p>Documentacion, handover y recomendaciones para escalar.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-cta">
+      <div class="container">
+        <span class="technical-data" style="color: #ffd79f;">Siguiente paso</span>
+        <h2>Conversemos tu desafio actual</h2>
+        <p>
+          Podemos revisar tu situacion y definir una hoja de ruta concreta para el siguiente trimestre.
+        </p>
+        <div class="final-cta-actions">
+          <a class="btn-primary" href="/contacto">Solicitar diagnostico</a>
+          <a class="btn-secondary" href="https://wa.me/56993510736" target="_blank" rel="noopener noreferrer">
+            Escribir por WhatsApp
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+  <WhatsAppButton />
+</BaseLayout>

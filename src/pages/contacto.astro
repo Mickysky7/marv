@@ -1,0 +1,201 @@
+﻿---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
+
+const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
+---
+
+<BaseLayout
+  title="Contacto"
+  description="Contacta a MARV para proyectos de transformacion digital, plataforma de datos, integracion y BI."
+>
+  <Fragment slot="head">
+    <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+  </Fragment>
+
+  <Header />
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="technical-data" style="color: #9ad9db;">Contacto directo</span>
+        <h1>Hablemos de tu proximo proyecto</h1>
+        <p>
+          Comparte contexto y objetivo. Respondo por correo y WhatsApp para coordinar una sesion inicial.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container contact-grid">
+        <article class="service-card">
+          <h2 class="mb-4 text-2xl font-display uppercase">Formulario de contacto</h2>
+          <form class="contact-form" data-contact-form>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">Nombre *</label>
+                <input id="name" name="name" required autocomplete="name" />
+              </div>
+              <div class="form-group">
+                <label for="company">Empresa</label>
+                <input id="company" name="company" autocomplete="organization" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="email">Email *</label>
+                <input id="email" name="email" type="email" required autocomplete="email" />
+              </div>
+              <div class="form-group">
+                <label for="phone">Telefono *</label>
+                <input id="phone" name="phone" required autocomplete="tel" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="service_type">Tipo de proyecto *</label>
+              <select id="service_type" name="service_type" required>
+                <option value="">Selecciona una opcion</option>
+                <option>Transformacion Digital e Innovacion</option>
+                <option>Plataforma de Datos</option>
+                <option>Integracion de Sistemas y Datos</option>
+                <option>Analitica y BI (Power BI)</option>
+                <option>Microsoft 365 / Power Platform</option>
+                <option>GIS e Inteligencia Territorial</option>
+                <option>Infraestructura y Operacion</option>
+                <option>Desarrollo Web / Portales</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="message">Mensaje *</label>
+              <textarea id="message" name="message" required placeholder="Describe el contexto, objetivo y plazo aproximado."></textarea>
+            </div>
+
+            <div class="hidden" aria-hidden="true">
+              <label for="_gotcha">No completar</label>
+              <input id="_gotcha" name="_gotcha" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <div class="cf-turnstile" data-sitekey={turnstileSiteKey}></div>
+
+            {
+              !turnstileSiteKey && (
+                <p class="rounded-md border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-800">
+                  Falta configurar PUBLIC_TURNSTILE_SITE_KEY en Cloudflare Pages.
+                </p>
+              )
+            }
+
+            <button class="btn-primary form-submit" type="submit" data-submit disabled={!turnstileSiteKey}>
+              Enviar solicitud
+            </button>
+
+            <p class="text-sm text-textLight" data-status aria-live="polite"></p>
+          </form>
+        </article>
+
+        <aside class="space-y-5">
+          <article class="service-card">
+            <h2 class="mb-4 text-2xl font-display uppercase">Canales directos</h2>
+            <ul class="space-y-3 text-textLight">
+              <li><strong>Email:</strong> <a class="text-secondary" href="mailto:miguel.rodriguez.vivanco@gmail.com">miguel.rodriguez.vivanco@gmail.com</a></li>
+              <li>
+                <strong>WhatsApp:</strong>
+                <a class="text-secondary" href="https://wa.me/56993510736" target="_blank" rel="noopener noreferrer">+56 9 9351 0736</a>
+              </li>
+              <li><strong>Ubicacion:</strong> Temuco, Chile</li>
+              <li><strong>Cobertura:</strong> Chile y LATAM remoto</li>
+            </ul>
+          </article>
+
+          <article class="service-card">
+            <h2 class="mb-4 text-2xl font-display uppercase">Enlaces profesionales</h2>
+            <ul class="space-y-3 text-textLight">
+              <li><a class="text-secondary" href="https://www.linkedin.com/in/mrodriguezvivanco/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+              <li><a class="text-secondary" href="https://github.com/Mickysky7" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            </ul>
+          </article>
+
+          <article class="service-card">
+            <h2 class="mb-3 text-2xl font-display uppercase">Tiempo de respuesta</h2>
+            <p class="text-textLight">
+              Generalmente respondo en menos de 24 horas habiles con una propuesta de siguiente paso.
+            </p>
+          </article>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+  <WhatsAppButton />
+</BaseLayout>
+
+<script is:inline>
+  const form = document.querySelector('[data-contact-form]');
+  const status = document.querySelector('[data-status]');
+  const submitButton = document.querySelector('[data-submit]');
+
+  const showStatus = (message, type = 'info') => {
+    if (!status) return;
+    status.textContent = message;
+    status.classList.remove('text-red-600', 'text-green-700', 'text-textLight');
+
+    if (type === 'error') {
+      status.classList.add('text-red-600');
+      return;
+    }
+
+    if (type === 'success') {
+      status.classList.add('text-green-700');
+      return;
+    }
+
+    status.classList.add('text-textLight');
+  };
+
+  if (form) {
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const target = event.currentTarget;
+      if (!(target instanceof HTMLFormElement)) return;
+
+      const data = new FormData(target);
+      showStatus('Enviando solicitud...');
+      if (submitButton instanceof HTMLButtonElement) {
+        submitButton.disabled = true;
+      }
+
+      try {
+        const response = await fetch('/api/contact', {
+          method: 'POST',
+          body: data,
+        });
+
+        const payload = await response.json().catch(() => ({}));
+
+        if (!response.ok || !payload.ok) {
+          showStatus(payload.error || 'No fue posible enviar el formulario. Intenta nuevamente.', 'error');
+          return;
+        }
+
+        target.reset();
+        showStatus('Mensaje enviado correctamente. Te respondere pronto.', 'success');
+
+        if (window.turnstile && typeof window.turnstile.reset === 'function') {
+          window.turnstile.reset();
+        }
+      } catch {
+        showStatus('Error de red. Revisa tu conexion e intenta nuevamente.', 'error');
+      } finally {
+        if (submitButton instanceof HTMLButtonElement) {
+          submitButton.disabled = false;
+        }
+      }
+    });
+  }
+</script>

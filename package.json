@@ -1,0 +1,27 @@
+{
+  "name": "marv",
+  "type": "module",
+  "version": "0.0.1",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "lint": "astro check",
+    "check": "astro check",
+    "test": "node --test tests",
+    "media:sync": "node scripts/sync-decap-media.mjs",
+    "media:orphans:check": "node scripts/clean-orphan-media.mjs",
+    "media:orphans:clean": "node scripts/clean-orphan-media.mjs --delete"
+  },
+  "dependencies": {
+    "@astrojs/tailwind": "^6.0.2",
+    "astro": "^5.17.1",
+    "mimetext": "^3.0.28"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.6",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.9.3"
+  }
+}

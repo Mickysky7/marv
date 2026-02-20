@@ -1,0 +1,62 @@
+﻿---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import WhatsAppButton from '../../components/WhatsAppButton.astro';
+
+const projects = (await getCollection('proyectos')).sort((a, b) => b.data.year - a.data.year);
+---
+
+<BaseLayout
+  title="Proyectos"
+  description="Casos de MARV en plataforma de datos, analitica, integracion y soluciones territoriales con impacto medible."
+>
+  <Header />
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="technical-data" style="color: #9ad9db;">Casos y resultados</span>
+        <h1>Proyectos MARV</h1>
+        <p>
+          Una seleccion de iniciativas ejecutadas en datos, BI, integracion y analitica territorial.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="projects-grid">
+          {
+            projects.map((project) => (
+              <article class="project-card">
+                <a class="project-media" href={`/proyectos/${project.slug}`}>
+                  <img src={project.data.thumbnail} alt={project.data.title} loading="lazy" />
+                </a>
+                <div class="project-body">
+                  <div class="project-meta">
+                    <span>{project.data.year}</span>
+                    <span>{project.data.sector}</span>
+                    {project.data.location && <span>{project.data.location}</span>}
+                  </div>
+                  <h2 class="project-title">{project.data.title}</h2>
+                  <p class="project-desc">{project.data.excerpt}</p>
+                  <div class="project-specs">
+                    {project.data.serviceLines.slice(0, 2).map((item) => <span class="project-spec">{item}</span>)}
+                  </div>
+                  <a class="project-link" href={`/proyectos/${project.slug}`}>
+                    Ver detalle
+                  </a>
+                </div>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+  <WhatsAppButton />
+</BaseLayout>

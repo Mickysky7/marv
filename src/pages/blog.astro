@@ -1,0 +1,45 @@
+﻿---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
+---
+
+<BaseLayout
+  title="Blog"
+  description="Blog de MARV sobre transformacion digital, arquitectura de datos, analitica y automatizacion."
+>
+  <Header />
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="technical-data" style="color: #9ad9db;">Publicaciones</span>
+        <h1>Blog MARV</h1>
+        <p>Espacio editorial en construccion. Se publicaran articulos tecnicos y guias practicas.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <article class="service-card mx-auto max-w-3xl text-center">
+          <h2 class="mb-4 text-3xl font-display uppercase">Proximamente</h2>
+          <p class="mb-6 text-textLight">
+            Estoy preparando contenido sobre arquitectura de datos, integracion, Power BI, GIS y despliegues en Cloudflare.
+          </p>
+          <div class="mx-auto grid max-w-xl gap-3 text-left text-sm text-textLight">
+            <p>- Como disenar un roadmap de transformacion digital sin perder foco de negocio</p>
+            <p>- Buenas practicas para modelos de datos en Power BI</p>
+            <p>- Integracion API + ETL/ELT para eliminar silos</p>
+            <p>- Casos de uso de inteligencia territorial para decision publica y privada</p>
+          </div>
+          <a class="btn-primary mt-8" href="/contacto">Pedir aviso de publicacion</a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+  <WhatsAppButton />
+</BaseLayout>
+

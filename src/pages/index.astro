@@ -1,0 +1,203 @@
+﻿---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
+import { services } from '../data/services';
+
+const projects = (await getCollection('proyectos')).sort((a, b) => b.data.year - a.data.year);
+const featuredProjects = projects.filter((project) => project.data.featured).slice(0, 3);
+const visibleProjects = featuredProjects.length > 0 ? featuredProjects : projects.slice(0, 3);
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: 'MARV',
+  legalName: 'Miguel Angel Rodriguez Vivanco',
+  url: 'https://marv.lat',
+  logo: 'https://marv.lat/assets/images/brand/logo-marv.svg',
+  description:
+    'Consultoria en innovacion y transformacion digital, arquitectura de datos, integracion y analitica para organizaciones en Chile y LATAM.',
+  email: 'miguel.rodriguez.vivanco@gmail.com',
+  telephone: '+56993510736',
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Temuco',
+    addressRegion: 'La Araucania',
+    addressCountry: 'CL',
+  },
+  areaServed: ['Chile', 'LATAM'],
+  sameAs: ['https://www.linkedin.com/in/mrodriguezvivanco/', 'https://github.com/Mickysky7'],
+};
+---
+
+<BaseLayout
+  title="Consultoria en Datos y Transformacion Digital"
+  description="MARV ayuda a empresas y equipos a construir plataforma de datos, integrar sistemas y convertir informacion en decisiones accionables."
+  keywords="consultoria datos, transformacion digital, power bi, integracion api, data warehouse, temuco"
+>
+  <Fragment slot="head">
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)}></script>
+  </Fragment>
+
+  <Header />
+
+  <main>
+    <section class="hero-industrial">
+      <div class="hero-background">
+        <img src="/assets/images/brand/og-image.svg" alt="MARV data and digital transformation" />
+      </div>
+      <div class="hero-overlay"></div>
+      <div class="container hero-content">
+        <span class="technical-data">Consultoria profesional | Temuco - Chile | Remoto LATAM</span>
+        <h1>
+          Arquitectura de datos e
+          <span class="text-accent">innovacion digital</span>
+          para decisiones que mueven negocio
+        </h1>
+        <p class="hero-description">
+          Soy Miguel Rodriguez. En MARV diseno e implemento soluciones de datos, integracion y BI para
+          transformar operaciones en capacidades escalables.
+        </p>
+
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <strong>8</strong>
+            <span>Lineas de servicio</span>
+          </div>
+          <div class="hero-stat">
+            <strong>Cloudflare</strong>
+            <span>Pages + Workers</span>
+          </div>
+          <div class="hero-stat">
+            <strong>M365</strong>
+            <span>Power Platform</span>
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <a class="btn-primary" href="/contacto">Agendar diagnostico</a>
+          <a class="btn-secondary" href="/proyectos">Ver proyectos</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <header class="section-header">
+          <span class="technical-data">Servicios clave</span>
+          <h2>Capacidades para escalar decisiones</h2>
+          <p>
+            Cobertura end-to-end: estrategia, arquitectura, integracion, analitica y despliegue.
+          </p>
+        </header>
+
+        <div class="services-grid">
+          {
+            services.slice(0, 6).map((service, index) => (
+              <article class="service-card">
+                <div class="service-icon">S{index + 1}</div>
+                <h3>{service.title}</h3>
+                <p>{service.summary}</p>
+                <a class="service-link" href={`/servicios#${service.id}`}>
+                  Ver detalle
+                </a>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <header class="section-header">
+          <span class="technical-data">Diferenciales</span>
+          <h2>Por que trabajar con MARV</h2>
+        </header>
+
+        <div class="reasons-grid">
+          <article class="reason-card">
+            <h3>Vision integral</h3>
+            <p>
+              Conecto estrategia, datos, procesos y tecnologia para evitar soluciones aisladas sin impacto real.
+            </p>
+          </article>
+          <article class="reason-card">
+            <h3>Ejecucion pragmatica</h3>
+            <p>
+              Priorizo entregables accionables por etapas, con foco en resultados medibles desde fases tempranas.
+            </p>
+          </article>
+          <article class="reason-card">
+            <h3>Stack moderno</h3>
+            <p>
+              Trabajo con Power BI, Power Platform, GIS, integraciones API y Cloudflare para soluciones robustas.
+            </p>
+          </article>
+          <article class="reason-card">
+            <h3>Contexto territorial</h3>
+            <p>
+              Cuando el territorio importa, incorporo analitica geoespacial para mejorar priorizacion y cobertura.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <header class="section-header">
+          <span class="technical-data">Casos recientes</span>
+          <h2>Proyectos con impacto medible</h2>
+        </header>
+
+        <div class="projects-grid">
+          {
+            visibleProjects.map((project) => (
+              <article class="project-card">
+                <a class="project-media" href={`/proyectos/${project.slug}`}>
+                  <img src={project.data.thumbnail} alt={project.data.title} loading="lazy" />
+                </a>
+                <div class="project-body">
+                  <div class="project-meta">
+                    <span>{project.data.year}</span>
+                    <span>{project.data.sector}</span>
+                  </div>
+                  <h3 class="project-title">{project.data.title}</h3>
+                  <p class="project-desc">{project.data.excerpt}</p>
+                  <div class="project-specs">
+                    {project.data.stack.slice(0, 3).map((item) => <span class="project-spec">{item}</span>)}
+                  </div>
+                  <a class="project-link" href={`/proyectos/${project.slug}`}>
+                    Revisar caso
+                  </a>
+                </div>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="final-cta">
+      <div class="container">
+        <span class="technical-data" style="color: #ffd79f;">Siguiente paso</span>
+        <h2>Convirtamos datos en decisiones accionables</h2>
+        <p>
+          Si estas evaluando una iniciativa de transformacion digital, puedo ayudarte a definir alcance, prioridad y ruta de ejecucion.
+        </p>
+        <div class="final-cta-actions">
+          <a class="btn-primary" href="/contacto">Solicitar reunion</a>
+          <a class="btn-secondary" href="https://wa.me/56993510736" target="_blank" rel="noopener noreferrer">
+            WhatsApp
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+  <WhatsAppButton />
+</BaseLayout>

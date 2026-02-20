@@ -1,0 +1,14 @@
+﻿name = "marv-contact-api"
+main = "workers/contact-api.js"
+compatibility_date = "2026-02-20"
+workers_dev = true
+
+[vars]
+CONTACT_FROM_EMAIL = "web@marv.lat"
+CONTACT_TO_EMAIL = "miguel.rodriguez.vivanco@gmail.com"
+CORS_ALLOW_ORIGINS = "https://marv.lat,https://www.marv.lat,https://marv.pages.dev,https://*.marv.pages.dev,http://localhost:4321"
+CONTACT_DEBUG = "false"
+
+[[send_email]]
+name = "CONTACT_EMAIL"
+destination_address = "miguel.rodriguez.vivanco@gmail.com"

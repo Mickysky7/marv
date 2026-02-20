@@ -1,0 +1,116 @@
+﻿---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
+
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Miguel Angel Rodriguez Vivanco',
+  alternateName: 'MARV',
+  url: 'https://marv.lat/cv',
+  sameAs: ['https://www.linkedin.com/in/mrodriguezvivanco/', 'https://github.com/Mickysky7'],
+  knowsAbout: [
+    'Transformacion Digital',
+    'Data Warehouse',
+    'Power BI',
+    'Power Platform',
+    'GIS',
+    'Cloudflare Pages',
+  ],
+};
+---
+
+<BaseLayout title="CV" description="Resumen curricular y perfil tecnico de Miguel Rodriguez Vivanco (MARV).">
+  <Fragment slot="head">
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(personSchema)}></script>
+  </Fragment>
+
+  <Header />
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="technical-data" style="color: #9ad9db;">Perfil curricular</span>
+        <h1>CV profesional</h1>
+        <p>Resumen de experiencia, especialidades y stack tecnico de trabajo.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container grid gap-8 lg:grid-cols-[300px,1fr]">
+        <aside class="service-card">
+          <img
+            src="/assets/images/brand/miguel-rodriguez.jpg"
+            alt="Foto profesional de Miguel Rodriguez"
+            class="mb-4 w-full rounded-lg"
+          />
+          <h2 class="mb-2 text-2xl font-display uppercase">Miguel Rodriguez</h2>
+          <p class="mb-3 text-textLight">Consultor en Innovacion y Transformacion Digital</p>
+          <ul class="space-y-2 text-sm text-textLight">
+            <li><strong>Email:</strong> miguel.rodriguez.vivanco@gmail.com</li>
+            <li><strong>Ubicacion:</strong> Temuco, Chile</li>
+            <li><strong>Cobertura:</strong> Chile / LATAM remoto</li>
+          </ul>
+
+          <div class="mt-5 rounded-md border border-border bg-bgAlt p-3 text-sm text-textLight">
+            Descarga PDF disponible proximamente.
+          </div>
+        </aside>
+
+        <div class="space-y-8">
+          <article class="service-card">
+            <h2 class="mb-3 text-2xl font-display uppercase">Resumen ejecutivo</h2>
+            <p class="text-textLight">
+              Profesional orientado a convertir estrategia digital en entregables medibles. Experiencia en diseno e implementacion de plataforma de datos, analitica, integracion de sistemas y despliegues web con enfoque en operacion continua.
+            </p>
+          </article>
+
+          <article class="service-card">
+            <h2 class="mb-3 text-2xl font-display uppercase">Especialidades</h2>
+            <ul class="grid gap-2 text-sm text-textLight sm:grid-cols-2">
+              <li>- Data Lake / Data Warehouse / Data Marts</li>
+              <li>- Integracion API + ETL/ELT</li>
+              <li>- Power BI (KPIs, modelos, tableros)</li>
+              <li>- Power Apps / Power Automate / SharePoint</li>
+              <li>- GIS e inteligencia territorial</li>
+              <li>- Docker / self-hosting / continuidad</li>
+              <li>- Cloudflare Pages / Workers</li>
+              <li>- SEO tecnico para sitios corporativos</li>
+            </ul>
+          </article>
+
+          <article class="service-card">
+            <h2 class="mb-3 text-2xl font-display uppercase">Stack tecnico</h2>
+            <div class="project-specs">
+              <span class="project-spec">Power BI</span>
+              <span class="project-spec">Power Platform</span>
+              <span class="project-spec">SQL Server</span>
+              <span class="project-spec">PostgreSQL / PostGIS</span>
+              <span class="project-spec">Python</span>
+              <span class="project-spec">Docker</span>
+              <span class="project-spec">Cloudflare</span>
+              <span class="project-spec">Astro</span>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <h2 class="mb-3 text-2xl font-display uppercase">Disponibilidad</h2>
+            <p class="text-textLight">
+              Proyectos de consultoria, implementacion y mentoring tecnico. Disponible para colaboraciones por alcance definido o modalidad continua.
+            </p>
+            <div class="mt-4 flex flex-wrap gap-3">
+              <a class="btn-primary" href="/contacto">Contactar</a>
+              <a class="btn-secondary" href="/proyectos">Ver proyectos</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+  <WhatsAppButton />
+</BaseLayout>
+
